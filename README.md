@@ -563,7 +563,7 @@ MarketMind_AI/
 ├── apps.py
 │   └── Streamlit user interface
 │
-├── backent.py
+├── backend.py
 │   └── LangGraph workflow
 │       ├── State definition
 │       ├── Guardrail
@@ -623,7 +623,7 @@ Responsible for:
 
 ---
 
-## `backent.py`
+## `backend.py`
 
 Main application logic and LangGraph workflow.
 
@@ -673,28 +673,6 @@ Market MCP Server
 Tavily MCP Server
 ```
 
-and exposes the tools to the application.
-
----
-
-## `requirements.txt`
-
-Contains required Python packages:
-
-```text
-Streamlit
-LangGraph
-LangChain
-Groq
-MCP
-PostgreSQL
-Psycopg
-Angel One SmartAPI
-PyOTP
-Pandas
-Requests
-Python-dotenv
-```
 
 ---
 
@@ -704,7 +682,7 @@ Template for API credentials and configuration.
 
 ```env
 GROQ_API_KEY=YOUR_GROQ_API_KEY
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 
 ANGEL_API_KEY=YOUR_ANGEL_API_KEY
 ANGEL_CLIENT_ID=YOUR_ANGEL_CLIENT_ID
@@ -723,183 +701,13 @@ VIRTUAL_INITIAL_CASH=5000000
 
 ---
 
-# Example Queries
-
-### Market Price
-
-```text
-What is the current share price of TCS?
-```
-
-### Fundamental Analysis
-
-```text
-What are the fundamentals of Infosys?
-```
-
-### Technical Analysis
-
-```text
-Give me technical analysis of RELIANCE.
-```
-
-### Latest News
-
-```text
-Give me the latest news about HDFC Bank.
-```
-
-### Financial Research
-
-```text
-Do financial research on TCS.
-```
-
-### Company Comparison
-
-```text
-Compare TCS and Infosys.
-```
-
-### Risk Analysis
-
-```text
-What are the major risks of Reliance?
-```
-
-### Paper Trading
-
-```text
-Buy 10 INFY
-```
-
-```text
-Sell 5 INFY
-```
-
-### Portfolio
-
-```text
-Show my virtual portfolio.
-```
-
-```text
-Show my trade history.
-```
-
----
-
-# End-to-End BUY Example
-
-```text
-User
- │
- │ "Buy 10 INFY"
- ▼
-Guardrail
- │
- ▼
-Intent Detection
- │
- ▼
-Trade Agent
- │
- ▼
-Angel One Authentication
- │
- ▼
-Search INFY
- │
- ▼
-Get INFY LTP
- │
- ▼
-Virtual Trade Preview
- │
- ▼
-Human Approval
- │
- ▼
-PostgreSQL Transaction
- │
- ├── Deduct Virtual Cash
- ├── Add INFY Holdings
- └── Save Trade History
- │
- ▼
-Streamlit
- │
- ▼
-"Virtual BUY successful"
-```
-
----
-
-# End-to-End Company Research Example
-
-```text
-User
- │
- │ "Do financial research on TCS"
- ▼
-Guardrail
- │
- ▼
-Supervisor
- │
- ▼
-Financial Research Agent
- │
- ▼
-Tavily MCP
- │
- ▼
-Web Research
- │
- ▼
-Groq
- │
- ▼
-Financial Research Response
-```
-
----
-
-# End-to-End Comparison Example
-
-```text
-User
- │
- │ "Compare TCS and Infosys"
- ▼
-Supervisor
- │
- ├───────────────┐
- ▼               ▼
-BharatStock     Tavily
- │               │
- ▼               ▼
-Fundamentals    Latest News
-Price           Research
-Ratios
- │               │
- └───────┬───────┘
-         ▼
-       Groq
-         │
-         ▼
- Company Comparison
-```
-
----
-
 # How to Run
 
 ## 1. Clone Repository
 
 ```bash
 git clone https://github.com/priyanshukushwa0/MarketMind-AI-Financial-Multi-Agent-Orchestration.git
-cd MarketMind_AI
+cd MarketMind-AI-Financial-Multi-Agent-Orchestration
 ```
 
 ## 2. Create Virtual Environment
@@ -912,12 +720,6 @@ python -m venv venv
 
 ```bash
 venv\Scripts\activate
-```
-
-### Linux/macOS
-
-```bash
-source venv/bin/activate
 ```
 
 ## 3. Install Dependencies
